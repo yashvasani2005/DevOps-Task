@@ -212,8 +212,8 @@ function handleLogout() {
 async function fetchTodos() {
   setLoading(true);
   try {
-    const todos = await apiCall('todos');
-    state.todos = todos;
+    const response = await apiCall('todos');
+    state.todos = response.todos;
     renderTodos();
   } catch (error) {
     if(state.token) showNotification(error.message, 'error');
@@ -229,8 +229,8 @@ async function handleAddTodo(e) {
 
   try {
     app.newInput.disabled = true;
-    const newTodo = await apiCall('todos', 'POST', { title, completed: false });
-    state.todos.unshift(newTodo);
+    const response = await apiCall('todos', 'POST', { title, completed: false });
+    state.todos.unshift(response.todo);
     app.newInput.value = '';
     renderTodos();
   } catch (error) {
