@@ -3,6 +3,7 @@ const cors = require('cors');
 const helmet = require('helmet');
 const morgan = require('morgan');
 const rateLimit = require('express-rate-limit');
+const path = require('path');
 
 const { swaggerUi, swaggerSpec } = require('./config/swagger');
 const healthRouter = require('./routes/health');
@@ -51,6 +52,9 @@ app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec, {
   customCss: '.swagger-ui .topbar { display: none }',
   customSiteTitle: 'Todo API Docs',
 }));
+
+// ─── Frontend ──────────────────────────────────────────────────────────────────
+app.use(express.static(path.join(__dirname, '../public')));
 
 // ─── Routes ────────────────────────────────────────────────────────────────────
 app.use('/health', healthRouter);
