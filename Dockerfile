@@ -25,6 +25,7 @@ COPY --from=deps --chown=appuser:appgroup /app/node_modules ./node_modules
 
 # Copy application source
 COPY --chown=appuser:appgroup src ./src
+COPY --chown=appuser:appgroup public ./public
 COPY --chown=appuser:appgroup migrations ./migrations
 COPY --chown=appuser:appgroup config ./config
 COPY --chown=appuser:appgroup package*.json ./
