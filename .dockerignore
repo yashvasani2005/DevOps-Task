@@ -1,0 +1,16 @@
+node_modules
+npm-debug.log*
+.env
+.env.*
+!.env.example
+.git
+.gitignore
+README.md
+*.md
+docker-compose*.yml
+.dockerignore
+terraform/
+.github/
+coverage/
+*.test.js
+*.spec.js

@@ -1,0 +1,19 @@
+# Copy this file to terraform.tfvars and fill in the values
+# NEVER commit terraform.tfvars to git!
+
+aws_region   = "us-east-1"
+project_name = "todo-api"
+environment  = "production"
+vpc_cidr     = "10.0.0.0/16"
+
+# Database
+db_name     = "tododb"
+db_username = "todoadmin"
+db_password = "YourStrongDBPassword123!"   # Change this!
+
+# JWT Secrets — generate with: node -e "console.log(require('crypto').randomBytes(64).toString('hex'))"
+jwt_secret         = "your_jwt_secret_here_min_64_chars"
+jwt_refresh_secret = "your_refresh_secret_here_min_64_chars"
+
+# ECS
+ecs_desired_count = 1
